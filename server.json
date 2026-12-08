@@ -1,10 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.flare-code/flare-mcp",
+  "name": "io.github.Flare-code/flare-mcp",
   "title": "Flare Delivery Date API & SDK (Shopify)",
   "description": "Shopify delivery date API, flare.js SDK docs, and live availability sandbox (no auth).",
   "version": "1.0.0",
   "websiteUrl": "https://developers.getflare.co.uk/",
+  "icons": [
+    {
+      "src": "https://developers.getflare.co.uk/favicon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Flare-code/flare-mcp",
     "source": "github"
