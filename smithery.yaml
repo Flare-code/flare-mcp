@@ -1,0 +1,3 @@
+runtime: remote
+url: https://api.getflare.co.uk/mcp
+transport: streamable-http
