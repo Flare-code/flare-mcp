@@ -10,25 +10,38 @@ Official remote Model Context Protocol (MCP) server for [Flare](https://develope
 
 ## Quick connect
 
-### Claude Desktop / Cursor / Windsurf
+### Claude Code
+
+```bash
+claude mcp add --transport http flare https://api.getflare.co.uk/mcp
+```
+
+### OpenAI Codex CLI
+
+```bash
+codex mcp add flare --url https://api.getflare.co.uk/mcp
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/Flare-code/flare-mcp
+```
+
+### Claude & ChatGPT (Connectors / Apps)
+
+Add a custom remote MCP connector pointing to:
+
+```text
+https://api.getflare.co.uk/mcp
+```
+
+### Generic MCP JSON (Claude Desktop, Antigravity, VS Code, Cursor)
 
 ```json
 {
   "mcpServers": {
     "flare": {
-      "url": "https://api.getflare.co.uk/mcp"
-    }
-  }
-}
-```
-
-### VS Code (`.vscode/mcp.json`)
-
-```json
-{
-  "servers": {
-    "flare": {
-      "type": "http",
       "url": "https://api.getflare.co.uk/mcp"
     }
   }
