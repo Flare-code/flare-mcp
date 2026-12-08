@@ -1,0 +1,10 @@
+{
+  "name": "flare-mcp",
+  "version": "1.0.0",
+  "description": "Shopify delivery date API, flare.js SDK docs, and live availability sandbox (no auth).",
+  "mcpServers": {
+    "flare": {
+      "httpUrl": "https://api.getflare.co.uk/mcp"
+    }
+  }
+}
