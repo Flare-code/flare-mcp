@@ -1,8 +1,11 @@
 {
   "name": "flare-mcp",
-  "version": "1.0.0",
-  "description": "Shopify delivery date API, flare.js SDK docs, and live availability sandbox (no auth).",
+  "version": "1.1.0",
+  "description": "Configure Shopify delivery dates, cut-offs, zones, and orders via OAuth, or search Flare docs.",
   "mcpServers": {
+    "flare-store": {
+      "httpUrl": "https://api.getflare.co.uk/mcp/store"
+    },
     "flare": {
       "httpUrl": "https://api.getflare.co.uk/mcp"
     }
