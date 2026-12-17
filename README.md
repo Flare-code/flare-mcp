@@ -2,24 +2,45 @@
 
 Official remote Model Context Protocol (MCP) server for [Flare](https://developers.getflare.co.uk/) — the delivery date engine, API, and `flare.js` SDK for Shopify.
 
-- **Endpoint (Streamable HTTP, no auth):** `https://api.getflare.co.uk/mcp`
+## Endpoints
+
+- **Store MCP (OAuth 2.1, recommended):** `https://api.getflare.co.uk/mcp/store` — sign in with Shopify to configure delivery dates, cut-offs, shipping zones, product rules, API keys, checkout tests, readiness audits, and order actions (21 tools). If Flare is not installed on your store yet, the sign-in flow installs it in Preview Mode first (no charge, hidden from shoppers).
+- **Public MCP (no login):** `https://api.getflare.co.uk/mcp` — read Flare docs and run sandbox availability simulations (2 tools).
 - **Developer portal:** https://developers.getflare.co.uk/
 - **AI spec (`llms.txt`):** https://developers.getflare.co.uk/llms.txt
 - **OpenAPI 3.1 spec:** https://api.getflare.co.uk/v1/openapi.json
 - **MCP Server Card:** https://api.getflare.co.uk/.well-known/mcp/server-card.json
 
-## Quick connect
+## Quick connect (your Shopify store)
+
+### Claude
+
+Add `https://api.getflare.co.uk/mcp/store` under **Customize → Connectors → Add custom connector** (or install **Flare Delivery Dates** from the Claude Connectors Directory) and sign in with Shopify.
+
+### ChatGPT
+
+Add `https://api.getflare.co.uk/mcp/store` as a custom MCP app with OAuth authentication and sign in with Shopify.
+
+### Grok
+
+Add `https://api.getflare.co.uk/mcp/store` at [grok.com/connectors](https://grok.com/connectors) and sign in with Shopify.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http flare https://api.getflare.co.uk/mcp
+claude mcp add --transport http flare-store https://api.getflare.co.uk/mcp/store
 ```
 
 ### OpenAI Codex CLI
 
 ```bash
-codex mcp add flare --url https://api.getflare.co.uk/mcp
+codex mcp add flare-store --url https://api.getflare.co.uk/mcp/store
+```
+
+### Grok Build
+
+```bash
+grok mcp add --transport http flare-store https://api.getflare.co.uk/mcp/store
 ```
 
 ### Gemini CLI
@@ -28,44 +49,18 @@ codex mcp add flare --url https://api.getflare.co.uk/mcp
 gemini extensions install https://github.com/Flare-code/flare-mcp
 ```
 
-### Claude & ChatGPT (Connectors / Apps)
-
-Add a custom remote MCP connector pointing to:
-
-```text
-https://api.getflare.co.uk/mcp
-```
-
-### Generic MCP JSON (Claude Desktop, Antigravity, VS Code, Cursor)
+### Generic MCP JSON (Desktop clients, VS Code, Antigravity)
 
 ```json
 {
   "mcpServers": {
-    "flare": {
-      "url": "https://api.getflare.co.uk/mcp"
+    "flare-store": {
+      "url": "https://api.getflare.co.uk/mcp/store"
     }
   }
 }
 ```
 
-## Available tools & resources
+## Docs & sandbox only (no login)
 
-### Tools (read-only, no authentication)
-
-- **`search_flare_docs`** — Search Flare's Shopify delivery date API, `flare.js` SDK, and integration guides: custom date pickers, product/collection ETAs, Shop Pay & Apple Pay checkout validation, hold and release orders until ship date, Draft Orders & POS, B2B/Klaviyo/Merchant Center feeds, and why custom delivery date builds break.
-- **`simulate_flare_availability`** — Simulate `POST /v1/availability` and `POST /v1/selection` payloads (including `cartAttributes[]`) across standard, location-based (`rate_first` / `date_first`), +2-day prep, digital, capacity-full, and unserviceable postcode scenarios with zero signup.
-
-### Resources
-
-- `flare://llms.txt` — Complete Markdown API & SDK specification
-- `flare://v1/openapi.json` — OpenAPI 3.1 schema
-- `flare://v1/flare.d.ts` — TypeScript definitions for `flare.js` / `flare.mjs`
-
-## Links
-
-- [Quickstart](https://developers.getflare.co.uk/docs/quickstart)
-- [Why custom delivery date builds break](https://developers.getflare.co.uk/docs/why-custom-builds-break)
-- [Hold and release orders until ship date](https://developers.getflare.co.uk/docs/hold-and-release)
-- [Checkout validation (Shop Pay & Apple Pay)](https://developers.getflare.co.uk/docs/checkout-validation)
-- [Shopify App Store](https://apps.shopify.com/delivery-date-picker)
-- [Flare Help Centre](https://help.getflare.co.uk/)
+Use `https://api.getflare.co.uk/mcp` to browse Flare docs (`search_flare_docs`) and test sample dates (`simulate_flare_availability`) without connecting a store.
